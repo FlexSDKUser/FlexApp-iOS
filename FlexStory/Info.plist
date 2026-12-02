@@ -34,5 +34,9 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>WKAppBoundDomains</key>
+	<array>
+		<string>everwork.app.flextudio.com</string>
+	</array>
 </dict>
 </plist>

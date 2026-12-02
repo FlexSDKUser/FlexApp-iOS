@@ -9,6 +9,7 @@ import UIKit
 import FlextudioSDK
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var mainVC: MainMasterDetailVC?
 
     var window: UIWindow?
     
@@ -26,7 +27,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func createRootViewController() -> UIViewController {
             let companityBundle = Bundle(for: MainMasterDetailVC.self)
             let storyboard = UIStoryboard(name: "FlexSDK", bundle: companityBundle)
-            return storyboard.instantiateInitialViewController() ?? UIViewController()
+        if let mainVC = storyboard.instantiateInitialViewController() as? MainMasterDetailVC {
+            self.mainVC = mainVC
+            mainVC.setFlexAppID(fAppID: "everwork")
+            mainVC.setLimitNavigation(limitsNavigationsToAppBoundDomains: true)
+            return mainVC;
+        }
+            return UIViewController()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
